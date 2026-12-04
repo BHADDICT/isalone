@@ -17,7 +17,7 @@ const SHIPPING = [
   { id:'delivery', label:'Delivery', sub:'Anywhere in Cambodia', price:2.00 }
 ];
 const FREE_SHIP_OVER = null;         // e.g. 100 = free delivery over $100; null = always charge
-const PROMOS = { 'ISALONE10': 0.10 }; // demo codes; validate on your server for real
+const PROMOS = { 'ISALONE10': 0.10, 'ISALONE2026': 0.15 }; // code: discount (0.15 = 15% off)
 
 const store = {
   get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
@@ -37,7 +37,7 @@ const thumb = i => `<div class="thumb"><img src="${esc(i.image||'')}" alt="" one
 function totals(){
   const count = cart.reduce((a,i)=>a+i.qty,0);
   const sub = cart.reduce((a,i)=>a+i.price*i.qty,0);
-  const disc = sub*discount;
+  const disc = Math.round(sub*discount*100)/100;   // whole cents, so the lines add up
   const ship = SHIPPING.find(s=>s.id===shipId);
   let shipCost = cart.length ? ship.price : null;   // flat delivery fee, shown from the start
   if(shipCost!==null && FREE_SHIP_OVER!==null && sub-disc >= FREE_SHIP_OVER) shipCost = 0;
