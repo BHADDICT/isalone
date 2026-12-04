@@ -17,7 +17,7 @@ const SHIPPING = [
   { id:'delivery', label:'Delivery', sub:'Anywhere in Cambodia', price:2.00 }
 ];
 const FREE_SHIP_OVER = null;         // e.g. 100 = free delivery over $100; null = always charge
-const PROMOS = { 'ISALONE10': 0.10, 'ISALONE2026': 0.15 }; // code: discount (0.15 = 15% off)
+const PROMOS = { '2K26ISALONE@': 0.10 }; // code in CAPITALS: discount (0.10 = 10% off)
 
 const store = {
   get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
